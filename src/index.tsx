@@ -84,13 +84,15 @@ export function configureAuth<User, Error, LoginCredentials, RegisterCredentials
 		renderLoading,
 		renderUnauthenticated,
 		renderError = (error: Error) => <>{JSON.stringify(error)}</>,
+		options = {},
 	}: {
 		children: React.ReactNode
 		renderLoading: () => JSX.Element
 		renderUnauthenticated?: () => JSX.Element
 		renderError?: (error: Error) => JSX.Element
+		options?: Omit<UseQueryOptions<User, Error, User, QueryKey>, 'queryKey' | 'queryFn'>
 	}) {
-		const { isSuccess, isFetched, status, data, error } = useUser()
+		const { isSuccess, isFetched, status, data, error } = useUser(options)
 
 		if (isSuccess) {
 			if (renderUnauthenticated && !data) {
